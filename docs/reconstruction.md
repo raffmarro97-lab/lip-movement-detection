@@ -1,0 +1,10 @@
+# Reconstruction notes
+Source: original thesis Chapter 3, Figures 21–36, and author-supplied screenshots. This is a reconstruction, not the exact lost source file.
+
+Preserved: the first face, original grayscale conversion, two Gaussian filters (sigma=1), three Euclidean distances normalized by the last detected face rectangle, zero entries for missed detections, optional absolute sequence differences, 30 FPS feature extraction, 33rd percentile, initial frame read before the original classification loop, original mouth ROI/mask, Otsu and 3×3 closing, the dataset exclusions, 70/30 stratified split (seed 0), and XGBClassifier(n_estimators=100).
+
+Changes are limited to file organization, local paths, already-trimmed video, lazy model loading, removal of unused imports/variables and the undefined `mean_lip` diagnostic, basic error guards, and optional visualization. When a frame has no face, the contour drawing is skipped rather than reusing an earlier mask. The original missing-face sequence ordering and the original initial-frame offset are intentionally retained. No alternative feature extraction or classifier is introduced. Library versions may differ from the original Colab environment.
+
+Historical XGBoost counts (Figure 29): [[187,37],[60,148]], rows actual and columns predicted, Silence then Speaking. Figure 26 output gives 1,437 samples; prose elsewhere says 1,430. Figure 36 reports 50 Silence and 99 Speaking predictions, while its manually entered counts total 141. Both are preserved as reported; the original frame annotations are unavailable. The two evaluations use different sets, so their metrics should not be interpreted as a controlled comparison. The final classification_report call in the original baseline screenshot refers to the ML test arrays; the reconstructed historical-results module only calculates the manually reported baseline metrics.
+
+No new experiment has been run. Syntax and notebook format checks only; exact reproduction requires the original data, predictor, and environment.

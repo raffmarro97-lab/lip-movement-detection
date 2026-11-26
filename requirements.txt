@@ -1,0 +1,10 @@
+# Minimal dependencies for the reconstructed notebook, not the original environment lock.
+numpy<2
+scipy
+opencv-python<4.12
+dlib
+moviepy==1.0.3
+scikit-learn
+xgboost
+matplotlib
+jupyter
