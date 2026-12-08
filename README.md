@@ -9,9 +9,9 @@ Detect whether a person is speaking or silent by analyzing the movement of the l
 
 ## Original thesis case study
 
-**[Open the case study notebook](notebooks/case_study.ipynb)** — the single archival notebook containing the author's original rule-based implementation transcribed from the thesis and screenshots, including the Italian comments, feature extraction, video selection, frame-by-frame mouth masking, Otsu thresholding, morphological closing, contour visualization, statistical classification and original manual evaluation.
+**[Open the complete case study notebook](notebooks/case_study.ipynb)** — the single archival reconstruction of the original Google Colab study, following Chapter 3 of the thesis.
 
-The XGBoost comparison described in the thesis is reconstructed separately in [src/machine_learning.py](src/machine_learning.py). The notebook is preserved as an archival transcription, not a newly executed experiment. Original Colab paths and unavailable intermediate variables are documented in the notebook. For local execution with the supplied excerpt, see the adapted [src/rule_based.py](src/rule_based.py) module.
+The notebook contains the shared feature extraction and video analysis (Figures 20–24), dataset preparation and XGBoost comparison (Figures 25–29), and the author's rule-based method (Figures 31–36), including mouth masking, Otsu thresholding, morphological closing, contour visualization and the original evaluation. The visible original code and Italian comments are retained. Historical results are documented separately from execution outputs.
 
 ## Methodology
 ```mermaid
@@ -46,28 +46,19 @@ These are the thesis results, not newly generated measurements. XGBoost was eval
 
 ## Repository structure
 ```text
-src/          Adapted Python modules for both approaches
-notebooks/    case_study.ipynb — original rule-based thesis code
+notebooks/    case_study.ipynb — complete reconstructed thesis notebook
 data/         Original clip (local only) and dataset instructions
 models/       Original dlib predictor instructions
 docs/         Historical results and reconstruction notes
 ```
 
-## Local execution
-Install the minimal dependencies (Python 3.10 or 3.11 suggested; dlib may require CMake and a C++ compiler). This is not the original environment lock.
-```bash
-python -m pip install -r requirements.txt
-```
-Add the [landmark predictor](models/README.md) and use the supplied original five-second clip (already trimmed):
-```bash
-python -m src.rule_based --no-display
-python -m src.historical_results
-```
-If the original trusted labeled dataset is recovered:
-```bash
-python -m src.machine_learning --dataset data/dataset.pkl
-```
-The original video is included in the private local archive; it is ignored by Git pending redistribution permission. The original dataset and predictor are not bundled. The reconstructed source has been syntax-checked but not rerun against the original experiment.
+## Notebook and original inputs
+
+Open [case_study.ipynb](notebooks/case_study.ipynb) in GitHub or Jupyter to inspect the original methodology. The notebook preserves the original Colab-specific code, paths and diagnostic statements; it is an archival reconstruction, not a fully portable execution environment.
+
+For a local environment, the available dependencies are listed in `requirements.txt`. The original [dlib landmark predictor](models/README.md) and trusted `dataset.pkl` are not bundled. The author's available five-second clip is already trimmed and must not be trimmed again; it is kept local pending redistribution permission. The original notebook also references unavailable intermediate variables and the full recording. These limitations are documented in the notebook and [reconstruction notes](docs/reconstruction.md).
+
+The historical experiments have not been rerun. No replacement dataset, new classifier or new results have been introduced.
 
 ## Technologies
 Python · OpenCV · dlib · MoviePy · NumPy · SciPy · scikit-learn · XGBoost · Matplotlib · Jupyter
