@@ -7,6 +7,10 @@ This repository preserves the practical case study from my Bachelor's thesis at 
 ## Objective
 Detect whether a person is speaking or silent by analyzing the movement of the lips in video frames, without using audio as a classification feature. The study explores two approaches: supervised XGBoost classification and rule-based classification using a statistical threshold.
 
+## Original rule-based thesis code
+
+**[Read the full original rule-based notebook](notebooks/rule_based_original.ipynb)** — the author's implementation transcribed from the original screenshots, including Italian comments, feature extraction, frame-by-frame mouth masking, Otsu thresholding, morphological closing, contour visualization, statistical classification and the original manual evaluation. This archival notebook preserves the visible source rather than hiding it behind helper functions. For local execution with the supplied excerpt, use the adapted `src/rule_based.py` module. The archival notebook has not been rerun and retains references to unavailable original Colab variables and paths.
+
 ## Methodology
 ```mermaid
 flowchart TD
