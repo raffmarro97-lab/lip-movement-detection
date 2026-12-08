@@ -7,9 +7,11 @@ This repository preserves the practical case study from my Bachelor's thesis at 
 ## Objective
 Detect whether a person is speaking or silent by analyzing the movement of the lips in video frames, without using audio as a classification feature. The study explores two approaches: supervised XGBoost classification and rule-based classification using a statistical threshold.
 
-## Original rule-based thesis code
+## Original thesis case study
 
-**[Read the full original rule-based notebook](notebooks/rule_based_original.ipynb)** — the author's implementation transcribed from the original screenshots, including Italian comments, feature extraction, frame-by-frame mouth masking, Otsu thresholding, morphological closing, contour visualization, statistical classification and the original manual evaluation. This archival notebook preserves the visible source rather than hiding it behind helper functions. For local execution with the supplied excerpt, use the adapted `src/rule_based.py` module. The archival notebook has not been rerun and retains references to unavailable original Colab variables and paths.
+**[Open the case study notebook](notebooks/case_study.ipynb)** — the single archival notebook containing the author's original rule-based implementation transcribed from the thesis and screenshots, including the Italian comments, feature extraction, video selection, frame-by-frame mouth masking, Otsu thresholding, morphological closing, contour visualization, statistical classification and original manual evaluation.
+
+The XGBoost comparison described in the thesis is reconstructed separately in [src/machine_learning.py](src/machine_learning.py). The notebook is preserved as an archival transcription, not a newly executed experiment. Original Colab paths and unavailable intermediate variables are documented in the notebook. For local execution with the supplied excerpt, see the adapted [src/rule_based.py](src/rule_based.py) module.
 
 ## Methodology
 ```mermaid
@@ -44,8 +46,8 @@ These are the thesis results, not newly generated measurements. XGBoost was eval
 
 ## Repository structure
 ```text
-src/          Original feature extraction and both approaches
-notebooks/    Reconstructed case study walkthrough
+src/          Adapted Python modules for both approaches
+notebooks/    case_study.ipynb — original rule-based thesis code
 data/         Original clip (local only) and dataset instructions
 models/       Original dlib predictor instructions
 docs/         Historical results and reconstruction notes
